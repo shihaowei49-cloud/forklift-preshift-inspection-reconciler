@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Reconcile forklift pre-shift inspection coverage and try a dated supervisor closeout on a sample safety defect.">
+  <title>Forklift Pre-Shift Inspection Reconciler</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <nav aria-label="Project links">
+        <a href="https://github.com/shihaowei49-cloud/forklift-preshift-inspection-reconciler">Source on GitHub</a>
+        <a href="./LICENSE">MIT license</a>
+      </nav>
+      <h1>Forklift pre-shift<br>inspection reconciler</h1>
+      <p>Match operator checklists to scheduled shifts and see which safety defects still keep a truck out of service.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <noscript><p>Enable JavaScript to run the sample reconciliation.</p></noscript>
+    <section class="summary" aria-labelledby="summary-title">
+      <div class="summary-heading">
+        <h2 id="summary-title">Sample audit</h2>
+        <p><time datetime="2026-11-28">28 Nov 2026</time> · Shift times in UTC</p>
+      </div>
+      <dl class="metrics">
+        <div><dt>Checklist coverage</dt><dd id="coverage">—</dd><dd id="coverage-count" class="metric-detail"></dd></div>
+        <div><dt>Missing checks</dt><dd id="missing-count">—</dd></div>
+        <div><dt>Trucks locked out</dt><dd id="lockout-count">—</dd></div>
+        <div><dt>Audit readiness</dt><dd id="audit-status" class="audit-status">—</dd></div>
+      </dl>
+    </section>
+
+    <div class="layout">
+      <section class="panel" aria-labelledby="coverage-title">
+        <div class="panel-heading">
+          <h2 id="coverage-title">Shift coverage</h2>
+          <p>Each truck is scheduled for four shifts.</p>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="coverage-title">
+          <table aria-labelledby="coverage-title">
+            <thead id="shift-head"></thead>
+            <tbody id="shift-rows"></tbody>
+          </table>
+        </div>
+        <p id="missing-detail" class="table-note"></p>
+      </section>
+
+      <section class="panel closeout" aria-labelledby="closeout-title">
+        <div class="panel-heading">
+          <h2 id="closeout-title">Supervisor closeout</h2>
+          <p id="defect-description"></p>
+        </div>
+        <div class="closeout-body">
+          <dl class="evidence">
+            <div><dt>Repair recorded</dt><dd id="repair-time"></dd></div>
+            <div><dt>Supervisor sign-off</dt><dd id="signature"></dd></div>
+          </dl>
+          <label class="toggle">
+            <input id="sign-off" type="checkbox" autocomplete="off" disabled>
+            <span>Include dated supervisor sign-off</span>
+          </label>
+          <p id="lockout-status" class="callout" role="status"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>This demo uses sample records. Confirm inspection timing and return-to-service procedures with your site safety program and applicable state plan.</p>
+    <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.178#1910.178(q)(7)">OSHA 29 CFR 1910.178(q)(7)</a>
+  </footer>
+</body>
+</html>
